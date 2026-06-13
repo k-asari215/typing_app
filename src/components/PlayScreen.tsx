@@ -1,6 +1,7 @@
 import { useTypingGame } from '../hooks/useTypingGame';
 import type { GameMode, GameResult, Settings } from '../types';
 import { ComboDisplay } from './ComboDisplay';
+import { KeyboardGuide } from './KeyboardGuide';
 
 interface Props {
   mode: GameMode;
@@ -34,7 +35,7 @@ export function PlayScreen({ mode, stage, settings, onComplete, onUpdateKeyStats
     padding: '20px',
     background: bgGlow,
     transition: 'background 0.5s ease',
-    animation: game.wrongFlash ? 'shake 0.3s ease' : 'none',
+    animation: game.wrongFlash ? 'shake 0.15s ease' : 'none',
     ...(game.fever ? { animation: 'feverPulse 1.5s ease-in-out infinite' } : {}),
   };
 
@@ -178,6 +179,14 @@ export function PlayScreen({ mode, stage, settings, onComplete, onUpdateKeyStats
           <span>最大コンボ: <span style={{ color: '#ffaa00' }}>{game.maxCombo}</span></span>
           {game.comboShieldActive && <span style={{ color: '#00aaff' }}>🛡 シールド有効</span>}
           {mode === 'combo' && <span>コンボ: <span style={{ color: '#ff4455' }}>ミスで終了</span></span>}
+        </div>
+
+        {/* Keyboard guide */}
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <KeyboardGuide
+            nextChar={game.chars[game.position]?.char}
+            showGuide={settings.keyGuide}
+          />
         </div>
       </div>
     </div>

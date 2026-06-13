@@ -4,7 +4,7 @@ html, body, #root {
   height: 100%;
   background: #0a0a0f;
   color: #e0e0ff;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', Meiryo, system-ui, sans-serif;
   overflow-x: hidden;
 }
 
@@ -23,10 +23,8 @@ button { cursor: pointer; border: none; font-family: inherit; }
 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(5px); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
 }
 
 @keyframes charPop {
